@@ -1,0 +1,255 @@
+{
+  "board_geometry": {
+    "width": 1024,
+    "height": 1024,
+    "grid_size": 13,
+    "margin": 80,
+    "pitch": 72,
+    "star_points": [[3, 3], [3, 9], [9, 3], [9, 9], [6, 6]]
+  },
+  "assets": [
+    {
+      "id": "desk_bg",
+      "category": "board",
+      "svg": "resources/svg/board/desk_bg.svg",
+      "png": "data/texture/board/desk_bg.png",
+      "width": 1920,
+      "height": 1080,
+      "purpose": "Slate desktop behind the board and interface."
+    },
+    {
+      "id": "board_13x13",
+      "category": "board",
+      "svg": "resources/svg/board/board_13x13.svg",
+      "png": "data/texture/board/board_13x13.png",
+      "width": 1024,
+      "height": 1024,
+      "purpose": "Framed goban with 13 lines per axis and five star points."
+    },
+    {
+      "id": "board_surface_only",
+      "category": "board",
+      "svg": "resources/svg/board/board_surface_only.svg",
+      "png": "data/texture/board/board_surface_only.png",
+      "width": 1024,
+      "height": 1024,
+      "purpose": "Matching wood and frame for a dynamically drawn grid."
+    },
+    {
+      "id": "stone_prob_black_90",
+      "category": "piece",
+      "svg": "resources/svg/piece/stone_prob_black_90.svg",
+      "png": "data/texture/piece/stone_prob_black_90.png",
+      "width": 128,
+      "height": 128,
+      "purpose": "Unobserved stone with a 90% chance of collapsing to black."
+    },
+    {
+      "id": "stone_prob_black_70",
+      "category": "piece",
+      "svg": "resources/svg/piece/stone_prob_black_70.svg",
+      "png": "data/texture/piece/stone_prob_black_70.png",
+      "width": 128,
+      "height": 128,
+      "purpose": "Unobserved stone with a 70% chance of collapsing to black."
+    },
+    {
+      "id": "stone_prob_white_90",
+      "category": "piece",
+      "svg": "resources/svg/piece/stone_prob_white_90.svg",
+      "png": "data/texture/piece/stone_prob_white_90.png",
+      "width": 128,
+      "height": 128,
+      "purpose": "Unobserved stone with a 90% chance of collapsing to white."
+    },
+    {
+      "id": "stone_prob_white_70",
+      "category": "piece",
+      "svg": "resources/svg/piece/stone_prob_white_70.svg",
+      "png": "data/texture/piece/stone_prob_white_70.png",
+      "width": 128,
+      "height": 128,
+      "purpose": "Unobserved stone with a 70% chance of collapsing to white."
+    },
+    {
+      "id": "stone_solid_black",
+      "category": "piece",
+      "svg": "resources/svg/piece/stone_solid_black.svg",
+      "png": "data/texture/piece/stone_solid_black.png",
+      "width": 128,
+      "height": 128,
+      "purpose": "Definite black stone during observation."
+    },
+    {
+      "id": "stone_solid_white",
+      "category": "piece",
+      "svg": "resources/svg/piece/stone_solid_white.svg",
+      "png": "data/texture/piece/stone_solid_white.png",
+      "width": 128,
+      "height": 128,
+      "purpose": "Definite white stone during observation."
+    },
+    {
+      "id": "stone_shadow",
+      "category": "piece",
+      "svg": "resources/svg/piece/stone_shadow.svg",
+      "png": "data/texture/piece/stone_shadow.png",
+      "width": 128,
+      "height": 128,
+      "purpose": "Contact shadow beneath a stone, aligned to the same center."
+    },
+    {
+      "id": "hover_reticle",
+      "category": "piece",
+      "svg": "resources/svg/piece/hover_reticle.svg",
+      "png": "data/texture/piece/hover_reticle.png",
+      "width": 128,
+      "height": 128,
+      "purpose": "Target brackets on a vacant intersection."
+    },
+    {
+      "id": "last_move_marker",
+      "category": "piece",
+      "svg": "resources/svg/piece/last_move_marker.svg",
+      "png": "data/texture/piece/last_move_marker.png",
+      "width": 128,
+      "height": 128,
+      "purpose": "Coral corner brackets around the most recent move."
+    },
+    {
+      "id": "win_highlight_black",
+      "category": "piece",
+      "svg": "resources/svg/piece/win_highlight_black.svg",
+      "png": "data/texture/piece/win_highlight_black.png",
+      "width": 128,
+      "height": 128,
+      "purpose": "Cyan and gold ring around each black stone in a winning line."
+    },
+    {
+      "id": "win_highlight_white",
+      "category": "piece",
+      "svg": "resources/svg/piece/win_highlight_white.svg",
+      "png": "data/texture/piece/win_highlight_white.png",
+      "width": 128,
+      "height": 128,
+      "purpose": "Coral and amber ring around each white stone in a winning line."
+    },
+    {
+      "id": "win_line_glow",
+      "category": "piece",
+      "svg": "resources/svg/piece/win_line_glow.svg",
+      "png": "data/texture/piece/win_line_glow.png",
+      "width": 256,
+      "height": 64,
+      "purpose": "Neutral beam to tint, rotate and stretch between winning intersections."
+    },
+    {
+      "id": "ui_panel_main",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_panel_main.svg",
+      "png": "data/texture/ui/ui_panel_main.png",
+      "width": 520,
+      "height": 940,
+      "purpose": "HUD surround with corner registration marks."
+    },
+    {
+      "id": "ui_panel_modal",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_panel_modal.svg",
+      "png": "data/texture/ui/ui_panel_modal.png",
+      "width": 640,
+      "height": 520,
+      "purpose": "Menu, LAN and disconnect backdrop."
+    },
+    {
+      "id": "ui_panel_card",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_panel_card.svg",
+      "png": "data/texture/ui/ui_panel_card.png",
+      "width": 460,
+      "height": 124,
+      "purpose": "Tintable player status card."
+    },
+    {
+      "id": "ui_panel_banner",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_panel_banner.svg",
+      "png": "data/texture/ui/ui_panel_banner.png",
+      "width": 860,
+      "height": 64,
+      "purpose": "Floating observation countdown and skip banner."
+    },
+    {
+      "id": "ui_btn_primary",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_btn_primary.svg",
+      "png": "data/texture/ui/ui_btn_primary.png",
+      "width": 360,
+      "height": 64,
+      "purpose": "Tintable large action button."
+    },
+    {
+      "id": "ui_btn_secondary",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_btn_secondary.svg",
+      "png": "data/texture/ui/ui_btn_secondary.png",
+      "width": 220,
+      "height": 52,
+      "purpose": "Tintable secondary action button."
+    },
+    {
+      "id": "ui_btn_small",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_btn_small.svg",
+      "png": "data/texture/ui/ui_btn_small.png",
+      "width": 136,
+      "height": 44,
+      "purpose": "Tintable compact action button."
+    },
+    {
+      "id": "ui_tier_card",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_tier_card.svg",
+      "png": "data/texture/ui/ui_tier_card.png",
+      "width": 216,
+      "height": 136,
+      "purpose": "Tintable stone probability selector."
+    },
+    {
+      "id": "ui_input_box",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_input_box.svg",
+      "png": "data/texture/ui/ui_input_box.png",
+      "width": 440,
+      "height": 56,
+      "purpose": "Recessed host address entry field."
+    },
+    {
+      "id": "ui_orb_ready",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_orb_ready.svg",
+      "png": "data/texture/ui/ui_orb_ready.png",
+      "width": 32,
+      "height": 32,
+      "purpose": "Available observation charge."
+    },
+    {
+      "id": "ui_orb_spent",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_orb_spent.svg",
+      "png": "data/texture/ui/ui_orb_spent.png",
+      "width": 32,
+      "height": 32,
+      "purpose": "Empty observation charge socket."
+    },
+    {
+      "id": "ui_badge_pill",
+      "category": "ui",
+      "svg": "resources/svg/ui/ui_badge_pill.svg",
+      "png": "data/texture/ui/ui_badge_pill.png",
+      "width": 148,
+      "height": 30,
+      "purpose": "Tintable status badge."
+    }
+  ]
+}

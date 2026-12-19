@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <defs>
+        <radialGradient id="shell" cx=".34" cy=".23" r=".8">
+            <stop stop-color="#ffffff"/>
+            <stop offset=".2" stop-color="#fffef9"/>
+            <stop offset=".44" stop-color="#f8f6ef"/>
+            <stop offset=".65" stop-color="#e9eaeb"/>
+            <stop offset=".82" stop-color="#d3d9e1"/>
+            <stop offset=".94" stop-color="#b6c1ce"/>
+            <stop offset="1" stop-color="#a5b0be"/>
+        </radialGradient>
+        <radialGradient id="turn" fx=".33" fy=".24">
+            <stop offset=".73" stop-color="#8394a6" stop-opacity="0"/>
+            <stop offset=".9" stop-color="#738496" stop-opacity=".12"/>
+            <stop offset=".97" stop-color="#606f83" stop-opacity=".24"/>
+            <stop offset="1" stop-color="#97a7b9" stop-opacity=".16"/>
+        </radialGradient>
+        <linearGradient id="rim" x1=".2" y1=".08" x2=".83" y2=".88">
+            <stop stop-color="#dee4e8"/>
+            <stop offset=".52" stop-color="#b5bfc8"/>
+            <stop offset="1" stop-color="#8897a8"/>
+        </linearGradient>
+        <radialGradient id="bounce" cx=".63" cy=".99" r=".44">
+            <stop stop-color="#ffe3bb" stop-opacity=".6"/>
+            <stop offset=".23" stop-color="#ffe4c3" stop-opacity=".26"/>
+            <stop offset=".56" stop-color="#ffe6c9" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="light">
+            <stop stop-color="#ffffff"/>
+            <stop offset=".55" stop-color="#ffffff" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+    <circle cx="64" cy="64" r="51.45" fill="url(#shell)" stroke="url(#rim)" stroke-width="1.1"/>
+    <path d="M20 48Q46 77 93 91 M20 51Q45 79 95 94 M19 55Q44 84 89 96 M35 32Q66 66 107 76
+             M39 31Q68 63 108 73 M42 27Q72 60 109 69 M47 26Q74 59 110 68 M51 22Q77 54 107 62"
+          fill="none" stroke="#ab9070" stroke-width=".8" opacity=".085"/>
+    <circle cx="64" cy="64" r="51.2" fill="url(#turn)"/>
+    <circle cx="64" cy="64" r="50.6" fill="url(#bounce)"/>
+    <ellipse cx="45" cy="34" rx="27" ry="13" transform="rotate(-29 45 34)" fill="url(#light)"/>
+    <path d="M23 42Q34 19 61 18Q38 21 23 42Z" fill="#ffffff" opacity=".84"/>
+</svg>

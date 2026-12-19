@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <defs>
+        <linearGradient id="slate" gradientUnits="userSpaceOnUse" x1="44" y1="13" x2="77" y2="115">
+            <stop stop-color="#17212e"/>
+            <stop offset=".42" stop-color="#080e18"/>
+            <stop offset="1" stop-color="#02050b"/>
+        </linearGradient>
+        <linearGradient id="pearl" gradientUnits="userSpaceOnUse" x1="44" y1="13" x2="77" y2="115">
+            <stop stop-color="#ffffff"/>
+            <stop offset=".54" stop-color="#fafcff"/>
+            <stop offset="1" stop-color="#e8eef5"/>
+        </linearGradient>
+        <radialGradient id="face" cx=".36" cy=".22" r=".79">
+            <stop stop-color="#435265"/>
+            <stop offset=".44" stop-color="#243143"/>
+            <stop offset=".88" stop-color="#121e2e"/>
+            <stop offset="1" stop-color="#0b1421"/>
+        </radialGradient>
+    </defs>
+
+    <!-- The short sector starts at twelve o'clock and sweeps 36 degrees clockwise. -->
+    <circle cx="64" cy="64" r="52.5" fill="#1d2d3d"/>
+    <g fill="none" stroke-width="12.4">
+        <circle cx="64" cy="64" r="45" stroke="url(#slate)"/>
+        <path d="M64 19A45 45 0 0 1 90.4503 27.5942" stroke="url(#pearl)"/>
+    </g>
+    <circle cx="64" cy="64" r="51.3" fill="none" stroke="#79dfec" stroke-width="1.1" stroke-opacity=".72"/>
+    <g stroke="#748b98" stroke-width="1.5">
+        <path d="M64 13V25"/>
+        <path d="M64 13V25" transform="rotate(36 64 64)"/>
+    </g>
+    <circle cx="64" cy="64" r="38.4" fill="url(#face)" stroke="#6c8395" stroke-width="1.6"/>
+
+    <!-- Outlined figures have a shared cap height and optical centre at (64,64). -->
+    <g fill="#f8fdff" fill-rule="evenodd">
+        <path d="M36 78.7 39.6 72.5Q43.2 75.1 47.3 75.1C52.6 75.1 55.1 71 55.2 65.8
+                 Q52.1 68.9 46.9 68.9C39.8 68.9 34.8 64.5 34.8 57.6C34.8 50.3 40.5 45.2 48.5 45.2
+                 C58 45.2 63.3 51.4 63.3 62.7C63.3 75.4 57.5 82.8 47.3 82.8Q40.8 82.8 36 78.7Z
+                 M43.1 57.3C43.1 60.5 45.3 62.6 48.9 62.6S54.8 60.4 54.8 57.3S52.3 52 48.8 52
+                 S43.1 54.1 43.1 57.3Z"/>
+        <path d="M79.7 45.2C89.1 45.2 94.2 52.6 94.2 64S89.1 82.8 79.7 82.8
+                 S65.2 75.4 65.2 64S70.3 45.2 79.7 45.2Z
+                 M79.7 52.5C75.6 52.5 73.6 56.7 73.6 64S75.6 75.5 79.7 75.5
+                 S85.8 71.3 85.8 64S83.8 52.5 79.7 52.5Z"/>
+    </g>
+</svg>

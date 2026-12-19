@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+    <defs>
+        <path id="corners" d="M33 13H21Q13 13 13 21V33 M95 13H107Q115 13 115 21V33
+                             M33 115H21Q13 115 13 107V95 M95 115H107Q115 115 115 107V95"/>
+        <linearGradient id="coral" x2="0" y2="1">
+            <stop stop-color="#ff664b"/>
+            <stop offset="1" stop-color="#ff422c"/>
+        </linearGradient>
+    </defs>
+    <g fill="none" stroke-linecap="round">
+        <use xlink:href="#corners" stroke="#722318" stroke-width="6.4"/>
+        <use xlink:href="#corners" stroke="url(#coral)" stroke-width="4.4"/>
+    </g>
+</svg>

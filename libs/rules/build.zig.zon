@@ -1,0 +1,12 @@
+.{
+    .name = .rules,
+    .version = "0.0.0",
+    .fingerprint = 0x899a993ccb08fce4,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

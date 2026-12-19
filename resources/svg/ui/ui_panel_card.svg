@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="124" viewBox="0 0 460 124">
+    <defs>
+        <linearGradient id="bevel" x2="0" y2="1">
+            <stop stop-color="#fff"/>
+            <stop offset=".65" stop-color="#fafafa"/>
+            <stop offset="1" stop-color="#eee"/>
+        </linearGradient>
+    </defs>
+    <rect width="460" height="124" rx="14" fill="url(#bevel)"/>
+    <rect x="1" y="1" width="458" height="122" rx="13" fill="none" stroke="#fff" stroke-opacity=".8"/>
+</svg>

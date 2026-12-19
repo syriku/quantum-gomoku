@@ -1,0 +1,15 @@
+.{
+    .name = .game,
+    .version = "0.0.0",
+    .fingerprint = 0x232b318c4487a0a6,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .rules = .{ .path = "../../libs/rules" },
+        .orx = .{ .path = "../../libs/orx" },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}

@@ -1,0 +1,17 @@
+.{
+    .name = .quantum,
+    .version = "0.0.0",
+    .fingerprint = 0xc18416847392e324,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .rules = .{ .path = "libs/rules" },
+        .orx = .{ .path = "libs/orx" },
+        .game = .{ .path = "apps/game" },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "libs",
+        "apps",
+    },
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="940" viewBox="0 0 520 940">
+    <defs>
+        <linearGradient id="bevel" x2="0" y2="1">
+            <stop stop-color="#a3e7fb" stop-opacity=".07"/>
+            <stop offset=".19" stop-color="#a3e7fb" stop-opacity="0"/>
+            <stop offset=".9" stop-color="#000919" stop-opacity="0"/>
+            <stop offset="1" stop-color="#000919" stop-opacity=".19"/>
+        </linearGradient>
+    </defs>
+    <rect x="1" y="1" width="518" height="938" rx="22" fill="#151d2b" fill-opacity=".92"
+          stroke="#334862" stroke-width="1.5"/>
+    <rect x="3" y="3" width="514" height="934" rx="20" fill="url(#bevel)"
+          stroke="#9bb0c9" stroke-opacity=".13"/>
+    <g fill="none" stroke="#6ce5f5" stroke-width="2" stroke-linecap="round">
+        <path d="M11 34V24Q11 11 24 11H47 M473 11H496Q509 11 509 24V34"/>
+        <path d="M11 906V916Q11 929 24 929H47 M473 929H496Q509 929 509 916V906"/>
+        <path d="M55 11H60 M460 11H465 M55 929H60 M460 929H465" opacity=".55"/>
+    </g>
+</svg>

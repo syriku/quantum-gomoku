@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <defs>
+        <linearGradient id="slate" gradientUnits="userSpaceOnUse" x1="44" y1="13" x2="77" y2="115">
+            <stop stop-color="#17212e"/>
+            <stop offset=".42" stop-color="#080e18"/>
+            <stop offset="1" stop-color="#02050b"/>
+        </linearGradient>
+        <linearGradient id="pearl" gradientUnits="userSpaceOnUse" x1="44" y1="13" x2="77" y2="115">
+            <stop stop-color="#ffffff"/>
+            <stop offset=".54" stop-color="#fafcff"/>
+            <stop offset="1" stop-color="#e8eef5"/>
+        </linearGradient>
+        <radialGradient id="face" cx=".36" cy=".22" r=".79">
+            <stop stop-color="#3b6276"/>
+            <stop offset=".44" stop-color="#1c354b"/>
+            <stop offset=".88" stop-color="#182639"/>
+            <stop offset="1" stop-color="#0e192b"/>
+        </radialGradient>
+        <linearGradient id="wave" x1="0" y1=".15" x2=".94" y2=".45">
+            <stop stop-color="#71dcea" stop-opacity=".32"/>
+            <stop offset=".43" stop-color="#bedfff" stop-opacity=".06"/>
+            <stop offset="1" stop-color="#939cdf" stop-opacity=".38"/>
+        </linearGradient>
+    </defs>
+
+    <!-- The short sector starts at twelve o'clock and sweeps 108 degrees clockwise. -->
+    <circle cx="64" cy="64" r="52.5" fill="#1d2d3d"/>
+    <g fill="none" stroke-width="12.4">
+        <circle cx="64" cy="64" r="45" stroke="url(#slate)"/>
+        <path d="M64 19A45 45 0 0 1 106.7975 77.9058" stroke="url(#pearl)"/>
+    </g>
+    <circle cx="64" cy="64" r="51.3" fill="none" stroke="#79dfec" stroke-width="1.1" stroke-opacity=".72"/>
+    <g stroke="#748b98" stroke-width="1.5">
+        <path d="M64 13V25"/>
+        <path d="M64 13V25" transform="rotate(108 64 64)"/>
+    </g>
+    <circle cx="64" cy="64" r="38.4" fill="url(#face)" stroke="#6c8395" stroke-width="1.6"/>
+    <path d="M26.5 64C48 100 80 37 101.5 64A37.5 37.5 0 0 1 26.5 64Z" fill="url(#wave)"/>
+
+    <!-- Outlined figures have a shared cap height and optical centre at (64,64). -->
+    <g fill="#f8fdff" fill-rule="evenodd">
+        <path d="M35 46H62.6V52.3L48 82H38.4L52.9 53.6H35Z"/>
+        <path d="M79.7 45.2C89.1 45.2 94.2 52.6 94.2 64S89.1 82.8 79.7 82.8
+                 S65.2 75.4 65.2 64S70.3 45.2 79.7 45.2Z
+                 M79.7 52.5C75.6 52.5 73.6 56.7 73.6 64S75.6 75.5 79.7 75.5
+                 S85.8 71.3 85.8 64S83.8 52.5 79.7 52.5Z"/>
+    </g>
+</svg>

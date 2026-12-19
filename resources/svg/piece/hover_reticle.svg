@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+    <defs>
+        <path id="corners" d="M38 15H23Q15 15 15 23V38 M90 15H105Q113 15 113 23V38
+                             M38 113H23Q15 113 15 105V90 M90 113H105Q113 113 113 105V90"/>
+    </defs>
+    <g fill="none" stroke-linecap="round">
+        <circle cx="64" cy="64" r="42" fill="#aff8fc" fill-opacity=".2" stroke="#163e52" stroke-width="4"/>
+        <circle cx="64" cy="64" r="42" stroke="#b6fcff" stroke-width="2.5"/>
+        <use xlink:href="#corners" stroke="#132f42" stroke-width="10"/>
+        <use xlink:href="#corners" stroke="#70f3ff" stroke-width="5.5"/>
+    </g>
+</svg>

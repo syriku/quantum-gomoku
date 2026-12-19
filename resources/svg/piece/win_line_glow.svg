@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="64" viewBox="0 0 256 64">
+    <defs>
+        <linearGradient id="beam" x2="0" y2="1">
+            <stop offset=".03125" stop-color="white" stop-opacity="0"/>
+            <stop offset=".085" stop-color="white" stop-opacity=".01"/>
+            <stop offset=".15" stop-color="white" stop-opacity=".05"/>
+            <stop offset=".32" stop-color="white" stop-opacity=".23"/>
+            <stop offset=".43" stop-color="white" stop-opacity=".64"/>
+            <stop offset=".475" stop-color="white"/>
+            <stop offset=".525" stop-color="white"/>
+            <stop offset=".57" stop-color="white" stop-opacity=".64"/>
+            <stop offset=".68" stop-color="white" stop-opacity=".23"/>
+            <stop offset=".85" stop-color="white" stop-opacity=".05"/>
+            <stop offset=".915" stop-color="white" stop-opacity=".01"/>
+            <stop offset=".96875" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="ends">
+            <stop offset=".008" stop-color="white" stop-opacity="0"/>
+            <stop offset=".03" stop-color="white" stop-opacity=".12"/>
+            <stop offset=".1" stop-color="white"/>
+            <stop offset=".9" stop-color="white"/>
+            <stop offset=".97" stop-color="white" stop-opacity=".12"/>
+            <stop offset=".992" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="taper">
+            <rect width="256" height="64" fill="url(#ends)"/>
+        </mask>
+    </defs>
+    <rect width="256" height="64" fill="url(#beam)" mask="url(#taper)"/>
+</svg>

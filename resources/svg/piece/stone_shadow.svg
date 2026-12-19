@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <defs>
+        <radialGradient id="ambient">
+            <stop offset=".51" stop-opacity=".49"/>
+            <stop offset=".75" stop-opacity=".36"/>
+            <stop offset=".87" stop-opacity=".2"/>
+            <stop offset=".93" stop-opacity=".063"/>
+            <stop offset=".98" stop-opacity=".006"/>
+            <stop offset="1" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="contact">
+            <stop offset=".76" stop-opacity=".57"/>
+            <stop offset=".9" stop-opacity=".4"/>
+            <stop offset="1" stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+    <ellipse cx="66" cy="69" rx="60" ry="57" fill="url(#ambient)"/>
+    <ellipse cx="65" cy="68" rx="54" ry="53" fill="url(#contact)"/>
+</svg>

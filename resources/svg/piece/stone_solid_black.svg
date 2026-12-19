@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+    <defs>
+        <radialGradient id="slate" cx=".36" cy=".24" r=".76">
+            <stop stop-color="#4a5360"/>
+            <stop offset=".28" stop-color="#293340"/>
+            <stop offset=".62" stop-color="#111824"/>
+            <stop offset=".87" stop-color="#050911"/>
+            <stop offset="1" stop-color="#101723"/>
+        </radialGradient>
+        <radialGradient id="edge">
+            <stop offset=".8" stop-color="#060913" stop-opacity="0"/>
+            <stop offset=".96" stop-color="#060913" stop-opacity=".37"/>
+            <stop offset="1" stop-color="#02050a" stop-opacity=".88"/>
+        </radialGradient>
+        <radialGradient id="light">
+            <stop stop-color="#eff9ff" stop-opacity=".42"/>
+            <stop offset=".52" stop-color="#ddebfa" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#c4e1fa" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="reflection" x2=".26" y2="1">
+            <stop stop-color="#e8f7ff" stop-opacity=".52"/>
+            <stop offset=".28" stop-color="#e8f7ff" stop-opacity="0"/>
+            <stop offset=".77" stop-color="#ffe1b3" stop-opacity="0"/>
+            <stop offset="1" stop-color="#ffe1b3" stop-opacity=".18"/>
+        </linearGradient>
+    </defs>
+    <circle cx="64" cy="64" r="51.5" fill="url(#slate)" stroke="#050911"/>
+    <circle cx="64" cy="64" r="51" fill="url(#edge)"/>
+    <circle cx="64" cy="64" r="48.8" fill="none" stroke="url(#reflection)" stroke-width="1.7"/>
+    <ellipse cx="46" cy="33" rx="25" ry="12" transform="rotate(-29 46 33)" fill="url(#light)"/>
+    <path d="M32 36Q43 20 65 22Q45 24 32 36Z" fill="#f6fbff" opacity=".35"/>
+</svg>

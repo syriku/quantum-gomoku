@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+        <radialGradient id="felt" cx="48%" cy="41%" r="66%">
+            <stop stop-color="#1e2636"/>
+            <stop offset=".61" stop-color="#1a2130"/>
+            <stop offset="1" stop-color="#141923"/>
+        </radialGradient>
+        <pattern id="lattice" width="144" height="144" patternUnits="userSpaceOnUse">
+            <path d="M0 0 144 144 M144 0 0 144 M0 72.5H144 M72.5 0V144"
+                  fill="none" stroke="#93b3d4" stroke-width=".8" opacity=".046"/>
+            <circle cx="72" cy="72" r="1.65" fill="#afdefc" opacity=".13"/>
+            <circle cx="72" cy="72" r="7.5" fill="none" stroke="#afdefc" opacity=".044"/>
+        </pattern>
+        <radialGradient id="falloff" cx="50%" cy="50%" r="70%">
+            <stop offset=".45" stop-color="#141923" stop-opacity="0"/>
+            <stop offset="1" stop-color="#141923" stop-opacity=".64"/>
+        </radialGradient>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#felt)"/>
+    <rect width="1920" height="1080" fill="url(#lattice)"/>
+    <rect width="1920" height="1080" fill="url(#falloff)"/>
+</svg>
