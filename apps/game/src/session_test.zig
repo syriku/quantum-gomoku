@@ -18,6 +18,7 @@ fn move(x: u8, y: u8, tier: rules.Tier, observe: bool) rules.Move {
 
 //----------------------------------------------------------------------------------------------------------------------
 test "hotseat observes for five seconds or until skipped and keeps a separate 90% cooldown per player" {
+    defer rules.deinit();
     var game: Session = .{};
     defer game.leave();
     try game.startLocal(.default, 42);
@@ -55,6 +56,7 @@ test "hotseat observes for five seconds or until skipped and keeps a separate 90
 
 //----------------------------------------------------------------------------------------------------------------------
 test "hotseat exhausts both budgets, plays two extra placements and holds the automatic draw until restart" {
+    defer rules.deinit();
     var game: Session = .{};
     defer game.leave();
     const config: rules.Config = .{ .observations_per_player = 1 };
@@ -83,11 +85,12 @@ test "hotseat exhausts both budgets, plays two extra placements and holds the au
 
 //----------------------------------------------------------------------------------------------------------------------
 test "the 169th placement shows the unresolved active collapse before the final automatic snapshot" {
+    defer rules.deinit();
     var game: Session = .{};
     defer game.leave();
     // Invert low stones in alternating paired rows to prevent lines in all four directions.
-    // With this seed the last (high) stone rolls 41 and 97 on the two successive collapses.
-    try game.startLocal(.{ .low_prob = 0 }, 1);
+    // With this seed the last (high) stone rolls 22 and 95 on the two successive collapses.
+    try game.startLocal(.{ .low_prob = 0 }, 3);
     const columns = [_]u8{ 0, 2, 1, 3, 4, 6, 5, 7, 8, 10, 9, 11, 12 };
     for (0..13) |y| {
         for (columns) |x| {
@@ -219,6 +222,7 @@ const Pair = struct {
 // LAN play
 //======================================================================================================================
 test "loopback handshake honors the host side preference and lobby changes" {
+    defer rules.deinit();
     for ([_]session.SidePreference{ .black, .white, .random }) |pref| {
         var pair: Pair = .{};
         defer pair.close();
@@ -240,6 +244,7 @@ test "loopback handshake honors the host side preference and lobby changes" {
 
 //----------------------------------------------------------------------------------------------------------------------
 test "loopback rejects illegal moves and duplicate requests without advancing either board" {
+    defer rules.deinit();
     var pair: Pair = .{};
     defer pair.close();
     try pair.connect(.black, .default);
@@ -266,6 +271,7 @@ test "loopback rejects illegal moves and duplicate requests without advancing ei
 
 //----------------------------------------------------------------------------------------------------------------------
 test "loopback reveals identical colors and requires both skips in either order" {
+    defer rules.deinit();
     var pair: Pair = .{};
     defer pair.close();
     try pair.connect(.black, .default);
@@ -290,6 +296,7 @@ test "loopback reveals identical colors and requires both skips in either order"
 
 //----------------------------------------------------------------------------------------------------------------------
 test "loopback reveal follows the host timeout and tolerates late completion after the client safety cap" {
+    defer rules.deinit();
     var pair: Pair = .{};
     defer pair.close();
     try pair.connect(.black, .default);
@@ -316,6 +323,7 @@ test "loopback reveal follows the host timeout and tolerates late completion aft
 
 //----------------------------------------------------------------------------------------------------------------------
 test "loopback retains both winning lines and rematches with swapped or unchanged colors" {
+    defer rules.deinit();
     var pair: Pair = .{};
     defer pair.close();
     const config: rules.Config = .{ .low_prob = 0 };
@@ -348,6 +356,7 @@ test "loopback retains both winning lines and rematches with swapped or unchange
 
 //----------------------------------------------------------------------------------------------------------------------
 test "loopback leave by either side disconnects its peer with an ASCII reason" {
+    defer rules.deinit();
     for ([_]bool{ true, false }) |host_leaves| {
         var pair: Pair = .{};
         defer pair.close();
@@ -369,6 +378,7 @@ test "loopback leave by either side disconnects its peer with an ASCII reason" {
 
 //----------------------------------------------------------------------------------------------------------------------
 test "loopback plays both snapshots on the last cell and keeps the result after disconnect" {
+    defer rules.deinit();
     var pair: Pair = .{};
     defer pair.close();
     try pair.connect(.white, .{ .board_size = 5, .low_prob = 0 });
@@ -395,6 +405,7 @@ test "loopback plays both snapshots on the last cell and keeps the result after 
 // Host validation and connection failures
 //======================================================================================================================
 test "host rejects stale, out-of-turn and illegal wire requests before accepting a valid move" {
+    defer rules.deinit();
     var pair: Pair = .{};
     defer pair.close();
     try pair.connect(.black, .default);
@@ -412,14 +423,14 @@ test "host rejects stale, out-of-turn and illegal wire requests before accepting
 
 //----------------------------------------------------------------------------------------------------------------------
 test "client disconnects on a bad commit hash and never publishes the unverified turn" {
+    defer rules.deinit();
     var pair: Pair = .{};
     defer pair.close();
     try pair.connect(.black, .default);
     const first = move(0, 0, .high, true);
     const before = pair.client.stateHash();
     var match = pair.host.match;
-    var rng = protocol.turnRng(42);
-    const result = try match.play(first, rng.random());
+    const result = try match.play(first, 42);
     try pair.host.connection.host.send(.{ .turn_commit = .{
         .match_id = pair.host.match_id,
         .turn_seq = 1,
@@ -438,6 +449,7 @@ test "client disconnects on a bad commit hash and never publishes the unverified
 
 //----------------------------------------------------------------------------------------------------------------------
 test "silent opponent times out and the session can immediately start another game" {
+    defer rules.deinit();
     var pair: Pair = .{};
     defer pair.close();
     try pair.connect(.black, .default);

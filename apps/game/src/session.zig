@@ -59,7 +59,7 @@ const Connection = union(enum) {
 pub const Session = struct {
     mode: Mode = .menu,
     state: State = .idle,
-    match: rules.Match = rules.Match.init(.default) catch unreachable,
+    match: rules.Match = .default,
     match_id: u32 = 0,
     /// Committed placements. Requests and commits name the next turn, starting at one.
     turn_seq: u16 = 0,
@@ -239,8 +239,7 @@ pub const Session = struct {
         // Rejected moves must not advance the reproducible seed stream.
         var seeds = self.local_seeds;
         const seed = if (self.mode == .local_hotseat) seeds.next() else randomSeed();
-        var rng = protocol.turnRng(seed);
-        const turn = try self.match.play(move, rng.random());
+        const turn = try self.match.play(move, seed);
         self.local_seeds = seeds;
         self.recordTurn(turn);
         if (self.mode == .lan_host) {
@@ -401,8 +400,7 @@ pub const Session = struct {
 
         // Publish only verified results. A desync leaves the last consistent board intact.
         var match = self.match;
-        var rng = protocol.turnRng(turn.rng_seed);
-        const result = match.play(turn.move, rng.random()) catch return error.InvalidCommit;
+        const result = match.play(turn.move, turn.rng_seed) catch return error.InvalidCommit;
         if (protocol.computeStateHash(&match, &result) != turn.state_hash) return error.StateHashMismatch;
         self.match = match;
         self.recordTurn(result);

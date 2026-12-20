@@ -89,6 +89,7 @@ pub const App = struct {
         try orx.input.selectSet("Input");
 
         const session = &self.session;
+        errdefer rules.deinit();
         errdefer session.leave();
         switch (self.launch) {
             .menu => {},
@@ -135,6 +136,7 @@ pub const App = struct {
 
     pub fn exit(self: *App) void {
         self.session.leave();
+        rules.deinit();
         self.widgets.deinit();
         self.board.deinit();
         self.viewport.delete() catch {};

@@ -1,0 +1,14 @@
+{
+    "options": {
+        "outFile": "public/wasm/graphics.wasm"
+    },
+    "targets": {
+        "release": {
+            "optimizeLevel": 3,
+            "shrinkLevel": 1
+        },
+        "debug": {
+            "debug": true
+        }
+    }
+}

@@ -1,0 +1,6 @@
+packages:
+  - "libs/rules"
+  - "apps/web"
+
+allowBuilds:
+  esbuild: true

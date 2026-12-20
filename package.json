@@ -1,0 +1,16 @@
+{
+    "name": "quantum",
+    "private": true,
+    "packageManager": "pnpm@12.21.0",
+    "scripts": {
+        "test:rules": "pnpm --filter @quantum/rules test",
+        "test:web": "pnpm --filter @quantum/web test",
+        "test": "pnpm run test:rules && pnpm run test:web",
+        "typecheck:rules": "pnpm --filter @quantum/rules run typecheck",
+        "typecheck:web": "pnpm --filter @quantum/web run typecheck",
+        "typecheck": "pnpm run typecheck:rules && pnpm run typecheck:web",
+        "build:rules": "pnpm --filter @quantum/rules run build:bundle",
+        "build:web": "pnpm --filter @quantum/web run build",
+        "dev:web": "pnpm --filter @quantum/web run dev"
+    }
+}

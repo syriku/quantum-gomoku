@@ -198,25 +198,6 @@ fn readValue(reader: *Reader, comptime T: type) !T {
 //======================================================================================================================
 // Deterministic turn replay
 //======================================================================================================================
-pub const TurnRng = struct {
-    stream: std.Random.SplitMix64,
-
-    pub fn random(self: *TurnRng) std.Random {
-        return std.Random.init(self, fill);
-    }
-
-    fn fill(self: *TurnRng, bytes: []u8) void {
-        // One low byte per draw, independent of host endianness and the caller's buffer size.
-        for (bytes) |*byte| byte.* = @truncate(self.stream.next());
-    }
-};
-
-//----------------------------------------------------------------------------------------------------------------------
-pub fn turnRng(rng_seed: u64) TurnRng {
-    return .{ .stream = .init(rng_seed) };
-}
-
-//----------------------------------------------------------------------------------------------------------------------
 /// Hash only initialized data. Unused snapshots and unused winning line slots contain undefined bytes.
 pub fn computeStateHash(match: *const rules.Match, last_turn_opt: ?*const rules.TurnResult) u64 {
     var buf: [256]u8 = undefined;

@@ -27,25 +27,6 @@ const Pattern = enum {
 };
 
 //----------------------------------------------------------------------------------------------------------------------
-const Rolls = struct {
-    size: usize,
-    ply: usize,
-    patterns: [2]?Pattern,
-    used: usize = 0,
-
-    fn fill(self: *Rolls, bytes: []u8) void {
-        for (bytes) |*byte| {
-            const index = self.used % self.ply;
-            const owner: rules.Player = if (index % 2 == 0) .black else .white;
-            const pattern = self.patterns[self.used / self.ply].?;
-            // uintLessThan(u8, 100) accepts these bytes as rolls 50 and 97 without retries.
-            byte.* = if (pattern.color(index, self.size) == owner) 129 else 250;
-            self.used += 1;
-        }
-    }
-};
-
-//----------------------------------------------------------------------------------------------------------------------
 fn coord(index: usize, size: usize) rules.Coord {
     return .{ .x = @intCast(index % size), .y = @intCast(index / size) };
 }
@@ -59,13 +40,20 @@ fn play(
     auto: ?Pattern,
 ) !rules.TurnResult {
     const size = game.config.board_size;
-    var rolls: Rolls = .{ .size = size, .ply = ply, .patterns = .{ active orelse auto, auto } };
-    const move: rules.Move = .{ .coord = coord(ply - 1, size), .tier = tier, .observe = active != null };
-    const result = try game.play(move, std.Random.init(&rolls, Rolls.fill));
-    const observations = result.observations();
+    const patterns = [_]?Pattern{ active orelse auto, auto };
     const count: usize = @as(usize, @intFromBool(active != null)) + @intFromBool(auto != null);
+    var draws: [2 * rules.max_board_size * rules.max_board_size]u8 = undefined;
+    for (patterns[0..count], 0..) |pattern, i| {
+        for (0..ply) |index| {
+            const owner: rules.Player = if (index % 2 == 0) .black else .white;
+            draws[i * ply + index] = if (pattern.?.color(index, size) == owner) 0 else 99;
+        }
+    }
+
+    const move: rules.Move = .{ .coord = coord(ply - 1, size), .tier = tier, .observe = active != null };
+    const result = try game.playWithDraws(move, draws[0 .. count * ply]);
+    const observations = result.observations();
     try expectEqual(count, observations.len);
-    try expectEqual(count * ply, rolls.used);
     for (observations, 0..) |*observation, i| {
         const player: rules.Player = if (ply % 2 == 0) .white else .black;
         try expectEqual(player, observation.trigger_player);
@@ -75,7 +63,7 @@ fn play(
             try expectEqual(.endgame_auto, observation.kind);
             try expect(game.phase == .finished);
         }
-        const pattern = rolls.patterns[i].?;
+        const pattern = patterns[i].?;
         for (0..ply) |index| {
             try expectEqual(pattern.color(index, size), observation.colorAt(coord(index, size)));
         }
@@ -108,6 +96,7 @@ fn beforeSixth(ply: usize) !rules.Match {
 // Last active observation and extra turns
 //======================================================================================================================
 test "black spends the last chance and white has one extra turn with cooldown intact" {
+    defer rules.deinit();
     var game = try beforeSixth(7);
     _ = try play(&game, 7, .high, .no_lines, null);
     try expectEqual(1, game.phase.endgame);
@@ -121,6 +110,7 @@ test "black spends the last chance and white has one extra turn with cooldown in
 
 //----------------------------------------------------------------------------------------------------------------------
 test "white spends the last chance and both players get one extra turn before automatic settlement" {
+    defer rules.deinit();
     var pending = try beforeSixth(64);
     _ = try play(&pending, 64, .high, .no_lines, null);
     try expectEqual(2, pending.phase.endgame);
@@ -149,6 +139,7 @@ test "white spends the last chance and both players get one extra turn before au
 // Full board and competing triggers
 //======================================================================================================================
 test "a decisive sixth observation on turn 168 or 169 takes priority over every automatic trigger" {
+    defer rules.deinit();
     for ([_]usize{ 168, 169 }) |ply| {
         const pending = try beforeSixth(ply);
         for ([_]Pattern{ .black, .white, .both_colors }) |pattern| {
@@ -168,6 +159,7 @@ test "a decisive sixth observation on turn 168 or 169 takes priority over every 
 
 //----------------------------------------------------------------------------------------------------------------------
 test "turn 168 leaves just one extra turn after white spends the last chance" {
+    defer rules.deinit();
     var game = try beforeSixth(168);
     _ = try play(&game, 168, .low, .no_lines, null);
     try expectEqual(1, game.phase.endgame);
@@ -178,6 +170,7 @@ test "turn 168 leaves just one extra turn after white spends the last chance" {
 
 //----------------------------------------------------------------------------------------------------------------------
 test "filling the board settles immediately even with unused chances" {
+    defer rules.deinit();
     var pending = try rules.Match.init(.default);
     for (1..169) |ply| _ = try play(&pending, ply, .low, null, null);
 
@@ -195,6 +188,7 @@ test "filling the board settles immediately even with unused chances" {
 
 //----------------------------------------------------------------------------------------------------------------------
 test "turn 169 unresolved sixth observation returns two independent snapshots in order" {
+    defer rules.deinit();
     var game = try beforeSixth(169);
     const result = try play(&game, 169, .low, .no_lines, .both_colors);
     const snapshots = result.observations();
@@ -208,6 +202,7 @@ test "turn 169 unresolved sixth observation returns two independent snapshots in
 
 //----------------------------------------------------------------------------------------------------------------------
 test "white exhausts a custom budget on the final cell of an even board" {
+    defer rules.deinit();
     var game = try rules.Match.init(.{ .board_size = 6, .observations_per_player = 1 });
     _ = try play(&game, 1, .low, .no_lines, null);
     for (2..36) |ply| _ = try play(&game, ply, .low, null, null);

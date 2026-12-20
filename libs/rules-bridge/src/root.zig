@@ -1,7 +1,6 @@
-//! Allocation-free rules for quantum gomoku. A move settles fully before play returns.
+//! Desktop rules use QuickJS for state transitions and native values for rendering and replay.
 const types = @import("types.zig");
-const judge = @import("judge.zig");
-const match = @import("match.zig");
+const engine = @import("engine.zig");
 
 //======================================================================================================================
 // Public rules API
@@ -13,20 +12,30 @@ pub const Player = types.Player;
 pub const Tier = types.Tier;
 pub const Piece = types.Piece;
 pub const Coord = types.Coord;
+pub const Board = types.Board;
 pub const Move = types.Move;
 pub const Placement = types.Placement;
 pub const Phase = types.Phase;
 pub const Outcome = types.Outcome;
-pub const WinningLine = judge.WinningLine;
-pub const ObservationKind = judge.ObservationKind;
-pub const Observation = judge.Observation;
-pub const TurnResult = match.TurnResult;
-pub const Match = match.Match;
+pub const WinningLine = types.WinningLine;
+pub const ObservationKind = types.ObservationKind;
+pub const Observation = types.Observation;
+pub const TurnResult = types.TurnResult;
+pub const Match = types.Match;
+pub const Engine = engine.Engine;
+
+//----------------------------------------------------------------------------------------------------------------------
+/// Release the shared runtime. Existing matches and snapshots remain valid.
+pub fn deinit() void {
+    engine.deinit();
+}
 
 //======================================================================================================================
 // Tests
 //======================================================================================================================
 test {
+    _ = @import("engine.zig");
+    _ = @import("host.zig");
     _ = @import("rules_test.zig");
     _ = @import("endgame_test.zig");
     _ = @import("offscreen_test.zig");

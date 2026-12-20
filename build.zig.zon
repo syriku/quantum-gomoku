@@ -4,8 +4,9 @@
     .fingerprint = 0xc18416847392e324,
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
-        .rules = .{ .path = "libs/rules" },
+        .rules = .{ .path = "libs/rules-bridge" },
         .orx = .{ .path = "libs/orx" },
+        .quickjs = .{ .path = "libs/quickjs" },
         .game = .{ .path = "apps/game" },
     },
     .paths = .{

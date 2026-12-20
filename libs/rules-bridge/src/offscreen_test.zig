@@ -130,26 +130,27 @@ fn playGame(config: rules.Config, rng: std.Random, smith: ?*std.testing.Smith) !
             .tier = if (high and !cooldown[side]) .high else .low,
             .observe = observe and left[side] != 0,
         };
+        const seed = rng.int(u64);
         if (smith) |s| {
             const before = game;
             var invalid = move;
             if (high and cooldown[side]) {
                 invalid.tier = .high;
-                try expectError(error.HighTierOnCooldown, game.play(invalid, rng));
+                try expectError(error.HighTierOnCooldown, game.play(invalid, seed));
             } else if (observe and left[side] == 0) {
                 invalid.observe = true;
-                try expectError(error.NoObservations, game.play(invalid, rng));
+                try expectError(error.NoObservations, game.play(invalid, seed));
             } else if (i != 0 and s.value(bool)) {
                 invalid.coord = coord(vacant[s.index(i) + area - i], size);
-                try expectError(error.Occupied, game.play(invalid, rng));
+                try expectError(error.Occupied, game.play(invalid, seed));
             } else {
                 invalid.coord.x = s.valueRangeAtMost(u8, config.board_size, 255);
-                try expectError(error.OutOfBounds, game.play(invalid, rng));
+                try expectError(error.OutOfBounds, game.play(invalid, seed));
             }
             try expectEqual(before, game);
         }
 
-        const result = try game.play(move, rng);
+        const result = try game.play(move, seed);
         try expectEqual(rules.Placement{ .player = player, .move = move }, result.placement);
         try expectEqual(result.placement, game.last_move);
         try expect(!game.canPlaceAt(point));
@@ -187,7 +188,7 @@ fn playGame(config: rules.Config, rng: std.Random, smith: ?*std.testing.Smith) !
             try expectEqual(rules.Phase{ .finished = final }, game.phase);
             try expectEqual(player, game.current_player);
             try expect(!game.canObserve() and !game.canPlayTier(.low) and !game.canPlayTier(.high));
-            try expectError(error.GameOver, game.play(move, rng));
+            try expectError(error.GameOver, game.play(move, seed));
             return;
         }
         if (exhausted) {
@@ -203,6 +204,7 @@ fn playGame(config: rules.Config, rng: std.Random, smith: ?*std.testing.Smith) !
 // Offscreen tests
 //======================================================================================================================
 test "512 complete games with random legal moves preserve all turn and observation invariants" {
+    defer rules.deinit();
     var prng = std.Random.DefaultPrng.init(0x3716_fa55_9841_fa19);
     const rng = prng.random();
     for (0..512) |i| {
@@ -218,6 +220,7 @@ test "512 complete games with random legal moves preserve all turn and observati
 
 //----------------------------------------------------------------------------------------------------------------------
 test "fuzz complete move sequences with rejected attempts between legal turns" {
+    defer rules.deinit();
     // Smith consumes one little-endian u64 per integer or boolean when replaying the corpus.
     const early = [_]u64{ 7, 1, 42, 0, 1, 1, 7, 0, 1, 1, 1, 0, 7, 1, 1, 3, 0, 1 };
     const late = [_]u64{ 19, 3, 99, 360, 0, 0, 255, 15, 1, 0, 1, 0 };
@@ -226,6 +229,7 @@ test "fuzz complete move sequences with rejected attempts between legal turns" {
 
 //----------------------------------------------------------------------------------------------------------------------
 test "replay 128 generated fuzz inputs even on targets without native fuzzing" {
+    defer rules.deinit();
     var prng = std.Random.DefaultPrng.init(0x869d_b2b2_dba1_371f);
     const rng = prng.random();
     // Three game parameters, then at most five draws per move. Smith defaults out-of-range words to
