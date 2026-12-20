@@ -1,0 +1,11 @@
+{
+    "name": "quantum",
+    "private": true,
+    "packageManager": "pnpm@12.21.0",
+    "scripts": {
+        "test:rules": "pnpm --filter @quantum/rules test",
+        "typecheck:rules": "pnpm --filter @quantum/rules run typecheck",
+        "build:rules": "pnpm --filter @quantum/rules run build:bundle",
+        "test": "pnpm run test:rules"
+    }
+}

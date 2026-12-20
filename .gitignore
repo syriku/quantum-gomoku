@@ -7,3 +7,17 @@ zig-out/
 zig-pkg/
 deps/
 vendor/
+
+# Node, pnpm and TypeScript
+node_modules/
+.pnpm-store/
+dist/
+dist-ssr/
+.vite/
+.vite-temp/
+*.tsbuildinfo
+coverage/
+*.log
+
+# AssemblyScript graphics
+apps/web/public/wasm/graphics.wasm
