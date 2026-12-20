@@ -1,9 +1,11 @@
 .{
-    .name = .rules,
+    .name = .rules_bridge,
     .version = "0.0.0",
-    .fingerprint = 0x899a993ccb08fce4,
+    .fingerprint = 0xce06a6b1018ef8b9,
     .minimum_zig_version = "0.17.1",
-    .dependencies = .{},
+    .dependencies = .{
+        .quickjs = .{ .path = "../quickjs" },
+    },
     .paths = .{
         "build.zig",
         "build.zig.zon",

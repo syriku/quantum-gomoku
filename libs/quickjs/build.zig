@@ -23,10 +23,13 @@ pub fn build(b: *std.Build) void {
 
     // Match the static qjs target with QJS_BUILD_LIBC off. quickjs.h provides QJS_VERSION_*.
     engine.addIncludePath(qjs.path("."));
+    // Unoptimized JS_CallInternal frames exhaust a 512 KiB JS stack after just a few nested calls on Windows.
+    // Keep assertions and debug info while letting Clang reuse stack slots in the interpreter.
+    const c_flags = [_][]const u8{ "-std=gnu11", "-funsigned-char" };
     engine.addCSourceFiles(.{
         .root = qjs.path("."),
         .files = &.{ "dtoa.c", "libregexp.c", "libunicode.c", "quickjs.c" },
-        .flags = &.{ "-std=gnu11", "-funsigned-char" },
+        .flags = if (optimize == .debug) &(c_flags ++ .{"-Og"}) else &c_flags,
     });
     engine.addCMacro("QUICKJS_NG_BUILD", "1");
     engine.addCMacro("_GNU_SOURCE", "1");

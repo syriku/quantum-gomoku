@@ -433,6 +433,7 @@ fn revealBanner(w: *Widgets, s: *Session) !void {
 // Headless controls
 //======================================================================================================================
 test "shortcuts, placement, reveal clicks and cooldown follow the same turn as the board" {
+    defer rules.deinit();
     var s: Session = .{};
     defer s.leave();
     try s.startLocal(.default, 42);

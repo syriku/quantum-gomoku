@@ -43,6 +43,7 @@ test "v1 frame lengths exclude message tags and all multi-byte fields use networ
 
 //----------------------------------------------------------------------------------------------------------------------
 test "all messages decode incrementally and leave the next frame untouched" {
+    defer rules.deinit();
     const reveal: protocol.Reveal = .{ .match_id = 17, .turn_seq = 169, .snapshot_index = 1 };
     const messages = [_]Message{
         .{ .hello = .{ .protocol_version = protocol.protocol_version } },
@@ -76,6 +77,7 @@ test "all messages decode incrementally and leave the next frame untouched" {
 
 //----------------------------------------------------------------------------------------------------------------------
 test "reject impossible lengths, unknown tags, incompatible versions and malformed payloads" {
+    defer rules.deinit();
     try expectError(error.InvalidLength, decode(&.{ 0xff, 0xff, 8 }));
     try expectError(error.InvalidLength, decode(&.{ 0, 1, 1 }));
     try expectError(error.InvalidMessage, decode(&.{ 0, 0, 0xff }));
@@ -95,22 +97,39 @@ test "reject impossible lengths, unknown tags, incompatible versions and malform
 //======================================================================================================================
 // Turn replay and hashing
 //======================================================================================================================
-test "v1 replay vectors pin SplitMix64 byte selection and the initial board hash" {
-    var rng = protocol.turnRng(0x0123456789abcdef);
-    const expected = [_]u8{ 0x9d, 0x93, 0xbe, 0xec, 0x08, 0x72, 0x05, 0x51 };
-    try expectEqual(expected, rng.random().array(u8, expected.len));
+test "v1 replay pins the initial board hash and the state hashes of both TypeScript bridge vectors" {
+    defer rules.deinit();
     const game = try rules.Match.init(.default);
     try expectEqual(0x05dc58cbac40e87e, computeStateHash(&game, null));
+
+    // Recreate the twelve low stones from libs/rules/test/bridge-vectors.json in placement order.
+    var opening = try rules.Match.init(.{ .board_size = 5 });
+    for (2..14) |i| {
+        const coord: rules.Coord = .{ .x = @intCast(i % 5), .y = @intCast(i / 5) };
+        _ = try opening.play(.{ .coord = coord, .tier = .low }, 0);
+    }
+    const observe: rules.Move = .{ .coord = .{ .x = 4, .y = 2 }, .tier = .low, .observe = true };
+    const vectors = [_]struct { seed: u64, lines: u16, hash: u64 }{
+        .{ .seed = 0x0123456789abcdef, .lines = 1, .hash = 0x7983de3256bb00ce },
+        .{ .seed = 0xffffffffffffffff, .lines = 0, .hash = 0xd2ca82d299e184ab },
+    };
+    for (vectors) |vector| {
+        var match = opening;
+        const turn = try match.play(observe, vector.seed);
+        try expectEqual(1, turn.snapshot_count);
+        try expectEqual(vector.lines, turn.snapshots[0].line_count);
+        try expectEqual(vector.hash, computeStateHash(&match, &turn));
+    }
 }
 
 //----------------------------------------------------------------------------------------------------------------------
 test "the same turn seed reproduces collapsed colors and the complete state hash" {
+    defer rules.deinit();
     var host = try rules.Match.init(.default);
     var client = host;
-    var a = protocol.turnRng(0x0123456789abcdef);
-    var b = protocol.turnRng(0x0123456789abcdef);
-    const turn = try host.play(move, a.random());
-    var replay = try client.play(move, b.random());
+    const seed = commit.turn_commit.rng_seed;
+    const turn = try host.play(move, seed);
+    var replay = try client.play(move, seed);
     const hash = computeStateHash(&host, &turn);
     try expectEqual(turn.snapshots[0].colors, replay.snapshots[0].colors);
     try expectEqual(hash, computeStateHash(&client, &replay));
@@ -144,6 +163,7 @@ test "the same turn seed reproduces collapsed colors and the complete state hash
 
 //----------------------------------------------------------------------------------------------------------------------
 test "state hash distinguishes cell positions, player budgets, cooldowns and phases" {
+    defer rules.deinit();
     const initial = try rules.Match.init(.default);
     const hash = computeStateHash(&initial, null);
     var game = initial;

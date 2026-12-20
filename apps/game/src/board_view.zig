@@ -290,6 +290,7 @@ pub const BoardView = struct {
 // Tests
 //======================================================================================================================
 test "preview follows ownership, vacancies and reveal state" {
+    defer rules.deinit();
     var session: Session = .{};
     try session.startLocal(.default, 19);
     defer session.leave();

@@ -275,12 +275,12 @@ pub const Value = struct {
     }
 
     // This pointer is valid only until JS can run again and detach or resize the buffer.
-    fn uint8View(self: Value, access: enum { read, write }) Error![]u8 {
-        if (!self.isUint8Array()) return self.ctx.throwTypeError("Expected a Uint8Array");
+    fn typedArrayView(self: Value, access: enum { read, write }) Error![]u8 {
         const ctx = self.ctx;
         var offset: usize = undefined;
         var len: usize = undefined;
-        const buffer = try ctx.checked(c.JS_GetTypedArrayBuffer(ctx.raw, self.raw, &offset, &len, null));
+        var width: usize = undefined;
+        const buffer = try ctx.checked(c.JS_GetTypedArrayBuffer(ctx.raw, self.raw, &offset, &len, &width));
         defer buffer.deinit();
         if (access == .write and c.JS_IsImmutableArrayBuffer(buffer.raw) != 0) {
             return ctx.throwTypeError("Expected a writable ArrayBuffer");
@@ -291,10 +291,10 @@ pub const Value = struct {
         // Check the actual index, since JS can override the length property.
         var size: usize = undefined;
         const ptr = c.JS_GetArrayBuffer(ctx.raw, &size, buffer.raw) orelse return error.Exception;
-        if (offset > size) return ctx.throwTypeError("Uint8Array offset out of bounds");
-        const available = size - offset;
+        if (offset > size) return ctx.throwTypeError("TypedArray offset out of bounds");
+        const available = (size - offset) / width * width;
         if (len < available) {
-            const index = c.JS_NewAtomUInt32(ctx.raw, @intCast(len));
+            const index = c.JS_NewAtomUInt32(ctx.raw, @intCast(len / width));
             if (index == c.JS_ATOM_NULL) return error.Exception;
             defer c.JS_FreeAtom(ctx.raw, index);
             const present = c.JS_GetOwnProperty(ctx.raw, null, self.raw, index);
@@ -304,13 +304,26 @@ pub const Value = struct {
         return ptr[offset..][0..@min(len, available)];
     }
 
+    /// Borrow the visible bytes of a writable TypedArray. Keep the value alive and
+    /// finish writing before any JS can run again and detach or resize the buffer.
+    pub fn writableTypedArrayBytes(self: Value) Error![]u8 {
+        return self.typedArrayView(.write);
+    }
+
+    /// Borrow a Uint8Array until the value is released or JS can run again.
+    pub fn uint8ArrayBytes(self: Value) Error![]const u8 {
+        if (!self.isUint8Array()) return self.ctx.throwTypeError("Expected a Uint8Array");
+        return self.typedArrayView(.read);
+    }
+
     pub fn toUint8Array(self: Value, allocator: Allocator) Error![]u8 {
-        return allocator.dupe(u8, try self.uint8View(.read));
+        return allocator.dupe(u8, try self.uint8ArrayBytes());
     }
 
     /// Replace exactly the bytes visible through this view, respecting its offset.
     pub fn writeUint8Array(self: Value, bytes: []const u8) Error!void {
-        const view = try self.uint8View(.write);
+        if (!self.isUint8Array()) return self.ctx.throwTypeError("Expected a Uint8Array");
+        const view = try self.writableTypedArrayBytes();
         if (bytes.len != view.len) return self.ctx.throwTypeError("Uint8Array length mismatch");
         @memcpy(view, bytes);
     }
